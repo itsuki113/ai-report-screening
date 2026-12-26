@@ -3,9 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>講義レポート自動選出 | 大学講義向けAI選出ワークベンチ</title>
+  <title>講義レポート自動選出（AIスクリーニング）｜大学講義向けGeminiレポート採点・選抜ツール</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='8' y1='13' x2='16' y2='13'/%3E%3Cline x1='8' y1='17' x2='13' y2='17'/%3E%3C/svg%3E" />
-  <meta name="description" content="Googleフォームで回収した大学講義のレポート（CSV / Excel）をブラウザ上で読み込み、Gemini APIで自動選出するバックエンド不要の静的Webアプリ。" />
+  <meta name="description" content="Googleフォームで回収した大学講義のレポート（CSV・Excel）をブラウザだけで読み込み、Gemini APIで自動採点・優秀レポート選抜ができる無料Webアプリ。AI要約疑い・別講義レポートの除外、下書き並列比較、精読用・検証用モード切替、書式付きExcel出力に対応。" />
+  <meta name="keywords" content="大学講義,レポート採点,レポート自動選出,AIスクリーニング,Googleフォーム,Gemini API,TA業務効率化,スプレッドシート,CSV,Excel,AI要約チェック,大学教員" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="canonical" href="https://itsuki113.github.io/ai-report-screening/" />
+
+  <!-- Google Search Console 所有権確認タグ（Search Consoleの「HTMLタグ」確認方式で発行された <meta name="google-site-verification" content="..." /> を下の行に貼り付けてください） -->
+
+  <!-- Open Graph (SNS・検索シェア用) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="講義レポート自動選出" />
+  <meta property="og:title" content="講義レポート自動選出（AIスクリーニング）｜大学講義向けGeminiレポート採点・選抜ツール" />
+  <meta property="og:description" content="Googleフォーム回収の大学講義レポート（CSV/Excel）をブラウザ完結で読み込み、Gemini APIで自動評価・選抜。AI要約の疑い検出、下書きとの左右並列比較、書式付きExcel出力に対応。" />
+  <meta property="og:url" content="https://itsuki113.github.io/ai-report-screening/" />
+  <meta property="og:image" content="https://itsuki113.github.io/ai-report-screening/ogp.jpg" />
+  <meta property="og:image:alt" content="講義レポート自動選出ツールのイメージビジュアル" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="講義レポート自動選出（AIスクリーニング）｜大学講義向けGeminiレポート採点・選抜ツール" />
+  <meta name="twitter:description" content="Googleフォームで回収した大学講義のレポートをGemini APIで自動評価・選抜するブラウザ完結型の無料Webアプリ。" />
+  <meta name="twitter:image" content="https://itsuki113.github.io/ai-report-screening/ogp.jpg" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "講義レポート自動選出（AIスクリーニング）",
+        "alternateName": "AI Report Screening for University Lectures",
+        "url": "https://itsuki113.github.io/ai-report-screening/",
+        "description": "Googleフォームで回収した大学講義のレポート（CSV・Excel）をブラウザ上で読み込み、Gemini APIを用いて自動評価・マルチトラック選抜するバックエンド不要の静的Webアプリケーション。",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "featureList": [
+          "Googleスプレッドシート出力のCSV・Excel（.xlsx）読み込みとヘッダー自動マッピング",
+          "同一人物の重複排除と最低文字数フィルターによる事前整理",
+          "Gemini APIによる7項目独立採点・テーマ外およびAI要約疑いの自動除外",
+          "総合上位50%＋5部門各10%のマルチトラック選抜",
+          "確証バイアスを防ぐ精読用モードとスコア詳細を確認できる検証用モードの切替",
+          "最終レポートと下書き（AI使用前）の左右並列比較・同一文章自動検出",
+          "書式付きExcel（.xlsx）・UTF-8 BOM付きCSV・スライド貼り付け用テキスト出力"
+        ],
+        "codeRepository": "https://github.com/itsuki113/ai-report-screening"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "学生のレポートデータやGemini APIキーは外部サーバーに保存されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。本アプリはバックエンドを持たない静的Webアプリです。APIキーはブラウザのlocalStorageにのみ保存され、レポートの読み込み・重複排除・集計・出力はすべてブラウザ内で完結します（AI評価実行時のみ、利用者のブラウザから直接GoogleのGemini APIへ送信されます）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Googleフォームで回収したデータはどのように読み込みますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Googleフォームの回答スプレッドシートをCSVまたはExcel（.xlsx）形式でダウンロードし、画面上のドロップエリアにドラッグ＆ドロップするだけで読み込めます。OAuth認証やGoogleアカウント連携は不要です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "精読用モードと検証用モードの違いは何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "精読用モードではAIの点数・順位・選出部門を完全に非表示にし、提出日時順に表示することで教員・TAの先入観（確証バイアス）を排除して精読できます。検証用モードでは35.0点満点の合計点や7項目の詳細スコア、選出枠ラベル、除外理由を確認できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "どのような形式で最終結果を出力できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "採用チェックを入れたレポートまたは選出された全件を、折り返し表示・列幅調整済みのExcelファイル（.xlsx）、文字化けしないUTF-8 BOM付きCSV、講義スライド貼り付け用の整形テキストコピーの3形式で出力できます。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -509,10 +604,57 @@
         </details>
       </div>
     </section>
+
+    <!-- Tool Overview & FAQ (Helpful for first-time faculty/TAs and search engine indexing) -->
+    <section class="surface seo-guide" aria-labelledby="about-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="about-heading" class="section-title">このツールについて（大学教員・TA向けガイド）</h2>
+          <p class="section-desc">Googleフォームで回収した大人数講義のレポートから、優秀な考察や個性的な視点を効率よく見つけ出すためのブラウザ完結型AIスクリーニングツールです。</p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-item">
+          <h3>OAuth不要・完全ローカル処理</h3>
+          <p>GoogleスプレッドシートのCSV / Excel（.xlsx）を読み込むだけで利用開始。APIキーや学生データはブラウザ外の中継サーバーに一切保存されません。</p>
+        </div>
+        <div class="guide-item">
+          <h3>多角的なマルチトラック選抜</h3>
+          <p>7項目独立採点とゲート基準でテーマ外やAI要約疑いを除外し、総合上位50%＋5部門（独自・本音／経験接続／内省定着／発展行動／情報理解）各10%でバランスよく抽出します。</p>
+        </div>
+        <div class="guide-item">
+          <h3>確証バイアスを防ぐ精読＆出力</h3>
+          <p>精読用モードでは点数・順位を完全に伏せて提出順に並べ、最終レポートと下書きを左右並列で比較可能。最終選定したレポートは書式付きExcel・CSV・スライド用テキストで出力できます。</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>学生のレポートデータやGemini APIキーは外部サーバーに保存されますか？</summary>
+          <p>いいえ。バックエンドを持たない静的Webアプリのため、APIキーはブラウザの <code>localStorage</code> にのみ保存され、集計・重複排除・Excel出力はすべて手元のブラウザ内で完結します（AI評価の実行時のみ、GoogleのGemini APIへ直接通信します）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Googleフォームで回収したデータはどのように読み込みますか？</summary>
+          <p>Googleフォームの回答スプレッドシートを「ファイル → ダウンロード」から CSV または Microsoft Excel（.xlsx）として保存し、上部の読み込みエリアへドラッグ＆ドロップしてください。1行目の見出しから列を自動判定します。</p>
+        </details>
+        <details class="faq-item">
+          <summary>精読用モードと検証用モードの違いは何ですか？</summary>
+          <p>「精読用」はAIの点数・順位・選出部門をすべて非表示にして提出日時順で並べるため、先入観なく内容を読み込めます。「検証用」では35.0点満点の合計点、s1〜s7の内訳、選出枠ラベル、除外理由を確認できます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>どのような形式で最終結果を出力できますか？</summary>
+          <p>採用チェックを入れたレポート（または選出全件）を、折り返し表示・列幅調整済みの Excel（.xlsx）、文字化けしない UTF-8 BOM付き CSV、講義スライド貼り付け用の整形テキストコピーの3形式で出力できます。</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer class="app-footer">
-    <p>講義レポート自動選出（静的Webアプリ / GitHub Pages・Cloudflare Pages 対応）</p>
+    <p>
+      講義レポート自動選出（静的Webアプリ / GitHub Pages・Cloudflare Pages 対応） ・
+      <a href="https://github.com/itsuki113/ai-report-screening" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
+    </p>
   </footer>
 
   <!-- API Settings Modal -->
